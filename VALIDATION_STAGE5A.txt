@@ -1,0 +1,34 @@
+Stage 5A Turing/CMP50HX validation
+=================================
+
+Runtime evidence supplied from Stage 4B on 10 x CMP50HX:
+- uptime 08:14:21
+- GPU 98.177 MH/s, Wall 98.062 MH/s
+- Generated 2673, Submitted 2672, NodeSeen 2672
+- LocalStale 1, Submitted-NodeSeen 0
+- Pending 0, SHM 0/256, FullWaits 0
+- Blocks 8
+
+Offline validation performed for this archive:
+PASS: Stage5A 32-bit shift-register row indexes equal reference comb8 for 100006 scalars
+PASS: comb8 secp256k1 multiplication for 516 boundary/random scalars
+PASS: rolling SHA-256 w[16] for 10000 blocks
+PASS: direct canonical DER hash for 10025 cases
+PASS: fixed2/fixed4 tables for 256 scalars
+PASS: OpenCL C 1.2 syntax for ECMULT_MODE 2/4/8/9 x NPT 1/2/4
+PASS: Linux C++17 host syntax with OpenCL 1.2 API declarations
+PASS: reference mode 8 preprocessed token stream unchanged for NPT 1/2/4
+PASS: build/release script references Stage5A notes and CMP50HX launch script
+
+Required target-rig validation:
+1. Build with NVIDIA OpenCL driver 535.247.01.
+2. Remove kernel_cache before first mode-9 run.
+3. Compare mode 8 and mode 9 on one CMP50HX:
+   ./btcw_opencl_miner 1 524288 256 4 8
+   ./btcw_opencl_miner 1 524288 256 4 9
+4. Record private memory, KernelMaxWG, kernel milliseconds and Wall MH/s.
+5. Cross-check candidates on the same job if available.
+6. Only after correctness/performance confirmation run 10 GPUs.
+
+The shared-memory ABI and Stage 4B node protocol are unchanged.
+No node rebuild is required.

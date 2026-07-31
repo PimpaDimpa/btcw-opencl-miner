@@ -1,0 +1,17 @@
+Stage 4B validation
+===================
+
+PASS: SharedDataV2 ABI size 6440 bytes, data offset 72 bytes
+PASS: seqlock job snapshot matches 224-byte published job
+PASS: SPSC shared queue transferred 200000 candidates in order, no loss
+PASS: comb8 secp256k1 multiplication, 516 scalars
+PASS: SHA rolling w[16], 10000 cases
+PASS: direct DER hash, 10025 cases
+PASS: OpenCL syntax for ECMULT_MODE 2/4/8 x NPT 1/2/4
+PASS: Linux C++ host syntax with OpenCL 1.2 API declarations
+PASS: Stage 4A mining_kernel.cl unchanged byte-for-byte
+
+Runtime GPU and full BTCW node compilation must be performed on the target rig.
+Node configure: reached dependency checks; full node build was not possible in
+this validation container because libevent >= 2.1.8 development files are absent.
+The node patch applies cleanly to the supplied BitcoinPoW-26.6.1_unified source.

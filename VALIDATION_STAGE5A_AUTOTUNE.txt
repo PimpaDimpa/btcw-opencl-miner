@@ -1,0 +1,12 @@
+Stage 5A Autotune validation
+============================
+
+[PASS] Existing Stage 5A comb8-turing scalar/index regression test.
+[PASS] Autotune source/profile/CLI structural regression test.
+[PASS] Profile selection supports mixed GPU models and reuses identical-GPU profiles.
+[PASS] --tune-only exits before shared-memory/node connection.
+[PASS] Manual Global/Local/NPT/mode invocation remains available.
+
+Environment limitation:
+Compile and real throughput selection must be confirmed on the target Linux
+mining rig with its OpenCL SDK and physical GPU.

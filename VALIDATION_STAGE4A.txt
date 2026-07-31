@@ -1,0 +1,19 @@
+Stage 4A validation summary
+===========================
+
+1. SHA-256 rolling schedule:
+   PASS: 10000 random blocks.
+2. Direct DER hashing:
+   PASS: 10025 cases.
+3. Legacy 2/4-bit fixed-window scalar multiplication:
+   PASS: 256 scalars.
+4. Fixed-base comb8 scalar multiplication:
+   PASS: 516 boundary/random scalars.
+5. OpenCL 1.2 syntax:
+   PASS with ECMULT_MODE=2, 4, and 8.
+6. Linux C++ host syntax:
+   PASS with a temporary OpenCL API declaration stub.
+
+A full linked Linux build was not possible in the packaging environment because
+system OpenCL headers/libraries are not installed. The user machine has already
+built prior versions with the same host/toolchain layout.
